@@ -132,10 +132,10 @@ SC_DEPTH = 19.0              # mm
 
 # Controls (front view coords; automatically mirrored in rear view!)
 # Placed cleanly inside broad flat-angled triangular facets (zero ridge lines splitting holes!)
-CTRL_VOL = (90.0, -622.0)        # Master Volume 500k (CTS/Alpha, Ø9.5 mm hole)
-CTRL_TONE = (142.0, -696.0)      # Master Tone 500k Push-Pull Coil Split (Ø9.5 mm hole)
-CTRL_KILL = (96.0, -700.0)       # Momentary Arcade Killswitch (16.0 mm Tesi/Sanwa/Iron Age)
-CTRL_SW_CENTER = (126.0, -622.0) # 5-Way Blade Switch (CRL / Oak-Grigsby, 41.3 mm mount span)
+CTRL_VOL = (86.0, -618.0)        # Master Volume 500k (CTS/Alpha, Ø9.5 mm hole)
+CTRL_TONE = (124.0, -696.0)      # Master Tone 500k Push-Pull Coil Split (Ø9.5 mm hole)
+CTRL_KILL = (88.0, -700.0)       # Momentary Arcade Killswitch (16.0 mm Tesi/Sanwa/Iron Age)
+CTRL_SW_CENTER = (116.0, -616.0) # 5-Way Blade Switch (CRL / Oak-Grigsby, 41.3 mm mount span)
 CTRL_SW_ANGLE_DEG = 14.0         # tilted gently toward waist/wrist arc
 POT_HOLE_DIA = 9.5               # mm (3/8" US CTS; 8.0 mm for metric mini pots)
 KILL_HOLE_DIA = 16.0             # mm
@@ -392,7 +392,7 @@ def build_model_geometry():
     # --- 3D Body Vertices: key -> (X_mm, Y_mm, Z_thickness_mm from flat back) ---
     # Exact neck width at bass & treble body-join heights (matches approved render!):
     y_nb = -424.0  # bass horn neck-join (~18th fret)
-    y_nt = -444.0  # treble horn neck-join (~20th fret — deep open solo access to 24F + full heel meat!)
+    y_nt = -424.0  # treble horn neck-join (matches POCKET_Y_TOP so pocket never protrudes)
     x_nb = -fb_half_width(y_nb)  # -27.8 mm
     x_nt = +fb_half_width(y_nt)  # +28.1 mm
 
@@ -574,17 +574,17 @@ def build_model_geometry():
         {"name": "E6", "pos": (-24.5, 40.0),  "nut_x": -NUT_STRING_SPREAD / 2.0 + 0 * (NUT_STRING_SPREAD / 5.0), "side": "L"},
         {"name": "A5", "pos": (-20.0, 78.0),  "nut_x": -NUT_STRING_SPREAD / 2.0 + 1 * (NUT_STRING_SPREAD / 5.0), "side": "L"},
         {"name": "D4", "pos": (-15.5, 116.0), "nut_x": -NUT_STRING_SPREAD / 2.0 + 2 * (NUT_STRING_SPREAD / 5.0), "side": "L"},
-        {"name": "G3", "pos": (16.5,  104.0), "nut_x": -NUT_STRING_SPREAD / 2.0 + 3 * (NUT_STRING_SPREAD / 5.0), "side": "R"},
+        {"name": "G3", "pos": (17.5,  104.0), "nut_x": -NUT_STRING_SPREAD / 2.0 + 3 * (NUT_STRING_SPREAD / 5.0), "side": "R"},
         {"name": "B2", "pos": (21.0,  69.0),  "nut_x": -NUT_STRING_SPREAD / 2.0 + 4 * (NUT_STRING_SPREAD / 5.0), "side": "R"},
         {"name": "e1", "pos": (25.5,  34.0),  "nut_x": -NUT_STRING_SPREAD / 2.0 + 5 * (NUT_STRING_SPREAD / 5.0), "side": "R"},
     ]
 
-    # Truss rod cover triangle (matches photo's sleek 3-screw bell cover)
+    # Truss rod cover triangle (matches photo's sleek 3-screw bell cover, clear of D4/G3 strings)
     trc_pts = [
-        (-13.0, 3.5),
-        (13.0,  3.5),
-        (1.0,   39.0),
-        (-1.0,  39.0),
+        (-9.5,  3.5),
+        (9.5,   3.5),
+        (1.0,   38.0),
+        (-1.0,  38.0),
     ]
 
     # --- Neck pocket outline (tapered tight match to neck shaft) ---
@@ -651,36 +651,37 @@ def build_model_geometry():
     ]
 
     # --- Rear Control Cavity (defined in FRONT X, Y; mirror X -> -X for rear view!) ---
-    # Encloses Vol (90,-622), 5-way (126,-622 @ 14°), Tone (142,-696), Killswitch (96,-700)
+    # Encloses Vol (86,-618), 5-way (116,-616 @ 14 deg), Tone (124,-696), Killswitch (88,-700)
+    # Pulled inward so cover lip maintains >= 8.0 mm solid wood margin to body edge!
     ctrl_cav_pts = [
-        (72.0,  -596.0),
-        (124.0, -588.0),
-        (152.0, -618.0),
-        (168.0, -674.0),
-        (152.0, -724.0),
-        (96.0,  -728.0),
-        (72.0,  -710.0),
-        (68.0,  -642.0),
+        (70.0,  -596.0),
+        (118.0, -588.0),
+        (138.0, -616.0),
+        (150.0, -674.0),
+        (136.0, -722.0),
+        (88.0,  -726.0),
+        (68.0,  -708.0),
+        (66.0,  -642.0),
     ]
     ctrl_cav_radii = [10.0] * len(ctrl_cav_pts)
 
     ctrl_cover_pts = [
-        (64.0,  -588.0),
-        (127.0, -579.0),
-        (160.0, -613.0),
-        (177.0, -674.0),
-        (159.0, -733.0),
-        (92.0,  -737.0),
-        (64.0,  -716.0),
-        (60.0,  -638.0),
+        (62.0,  -588.0),
+        (121.0, -579.0),
+        (146.0, -611.0),
+        (159.0, -674.0),
+        (143.0, -731.0),
+        (84.0,  -735.0),
+        (60.0,  -714.0),
+        (58.0,  -638.0),
     ]
     ctrl_cover_radii = [11.0] * len(ctrl_cover_pts)
     ctrl_cover_screws = [
-        (70.0,  -594.0),
-        (134.0, -591.0),
-        (171.0, -674.0),
-        (147.0, -729.0),
-        (69.0,  -711.0),
+        (68.0,  -594.0),
+        (125.0, -591.0),
+        (153.0, -674.0),
+        (133.0, -727.0),
+        (66.0,  -709.0),
     ]
 
     # Optional rear low-poly belly cut (bass upper rear edge, defined in front X, Y)
@@ -1179,7 +1180,7 @@ def generate_master_dxf(g, path: Path):
     # VIEW B — REAR BODY VIEW (MIRRORED looking straight at BACK, at X = +560)
     # =========================================================================
     vx_b = 560.0
-    add_text(msp, "VIEW B: REAR BODY ROUTING — MIRRORED (SCALE 1:1, mm)", vx_b, -292.0, 9.0)
+    add_text(msp, "VIEW B: REAR BODY ROUTING - MIRRORED (SCALE 1:1, mm)", vx_b, -292.0, 9.0)
     add_text(msp, "LOOKING DIRECTLY AT FLAT BACK FACE (Z = 0.0 mm)", vx_b, -307.0, 4.8)
     msp.add_line((vx_b, -325.0), (vx_b, -845.0), dxfattribs={"layer": "CENTERLINE"})
 
@@ -1383,9 +1384,9 @@ def generate_master_dxf(g, path: Path):
     vx_d = 1420.0
     add_text(msp, "VIEW D: 3D FACET CROSS-SECTIONS (1:1, mm)", vx_d, 222.0, 8.5)
     for idx, (lbl, y_sl, y_base) in enumerate([
-        ("SECTION B-B (Y = -425 mm — UPPER HORNS)", -425.0, 125.0),
-        ("SECTION C-C (Y = -568 mm — WAIST / MID PU)", -568.0, 25.0),
-        ("SECTION D-D (Y = -665 mm — LOWER BOUT)", -665.0, -75.0),
+        ("SECTION B-B (Y = -425 mm - UPPER HORNS)", -425.0, 125.0),
+        ("SECTION C-C (Y = -568 mm - WAIST / MID PU)", -568.0, 25.0),
+        ("SECTION D-D (Y = -665 mm - LOWER BOUT)", -665.0, -75.0),
     ]):
         segs = slice_mesh_at_y(V3, g["all_triangles"], y_sl)
         add_text(msp, lbl, vx_d, y_base + 57.0, 4.2)
@@ -1495,7 +1496,7 @@ def generate_master_dxf(g, path: Path):
     # TABLES: 24-FRET SPACING TABLE + 3D VERTEX Z-MAP + TITLE BLOCK
     # =========================================================================
     tx0, ty0 = 1150.0, -540.0
-    add_text(msp, "FRET TABLE — 648.0 mm (25.5\") SCALE", tx0, ty0 + 10.0, 4.4, align=TextEntityAlignment.MIDDLE_LEFT)
+    add_text(msp, "FRET TABLE - 648.0 mm (25.5\") SCALE", tx0, ty0 + 10.0, 4.4, align=TextEntityAlignment.MIDDLE_LEFT)
     col_w = [20, 34, 30]
     row_h = 8.0
     for block in range(2):
